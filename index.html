@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typing Defender</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-container">
+
+    <!-- Layer 0: Starfield background -->
+    <canvas id="starfield"></canvas>
+
+    <!-- Layer 1: Enemy elements injected here by JS -->
+    <div id="game-world"></div>
+
+    <!-- Layer 2: Explosions, debris, score popups -->
+    <div id="effects-layer"></div>
+
+    <!-- Layer 3: HUD -->
+    <div id="hud">
+      <div id="hud-left">
+        <div class="hud-label">SCORE</div>
+        <div id="score-value">0</div>
+      </div>
+      <div class="hud-stat">
+        <div class="hud-label">WPM</div>
+        <div id="wpm-value">0</div>
+      </div>
+      <div id="hud-center">
+        <div class="hud-label">WAVE</div>
+        <div id="wave-value">1</div>
+      </div>
+      <div class="hud-stat">
+        <div class="hud-label">ACCURACY</div>
+        <div id="accuracy-value">100%</div>
+      </div>
+      <div id="hud-right">
+        <div class="hud-label">LIVES</div>
+        <div id="lives-display">
+          <span class="life-icon">&#9670;</span>
+          <span class="life-icon">&#9670;</span>
+          <span class="life-icon">&#9670;</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Layer 3: Player base -->
+    <div id="base">
+      <div id="base-inner"></div>
+      <div id="base-cannon"></div>
+    </div>
+
+    <!-- Layer 4: Typed input display -->
+    <div id="input-area">
+      <div id="typed-display">
+        <span id="typed-text"></span><span id="cursor">_</span>
+      </div>
+    </div>
+
+    <!-- Layer 5: Screen overlays (start / wave transition / game over) -->
+    <div id="screen-overlay" class="hidden">
+
+      <!-- Start screen content -->
+      <div id="start-screen" class="screen-content">
+        <div class="screen-title">TYPING<br><span class="title-accent">DEFENDER</span></div>
+        <div class="screen-subtitle">Destroy alien invaders by typing their words</div>
+        <div id="high-score-display" class="high-score"></div>
+        <div class="screen-instructions">
+          <div class="inst-row"><span class="inst-key">TYPE</span> a word to target &amp; lock an enemy</div>
+          <div class="inst-row"><span class="inst-key">BACKSPACE</span> to correct mistakes</div>
+          <div class="inst-row"><span class="inst-key">ESC</span> to release target</div>
+        </div>
+        <div class="press-enter">PRESS ENTER TO START</div>
+      </div>
+
+      <!-- Wave transition content -->
+      <div id="wave-screen" class="screen-content hidden">
+        <div id="wave-complete-text" class="wave-title"></div>
+        <div id="wave-incoming-text" class="wave-subtitle"></div>
+        <div id="wave-countdown" class="wave-countdown"></div>
+      </div>
+
+      <!-- Game over content -->
+      <div id="gameover-screen" class="screen-content hidden">
+        <div class="screen-title gameover-title">GAME<br><span class="title-accent">OVER</span></div>
+        <div id="final-score" class="final-score"></div>
+        <div id="final-wave" class="final-wave"></div>
+        <div id="final-stats" class="final-stats"></div>
+        <div id="new-high-score" class="new-high-score hidden">NEW HIGH SCORE!</div>
+        <div class="press-enter">PRESS ENTER TO PLAY AGAIN</div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="words.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
